@@ -45,7 +45,7 @@ export function attach(server, { trustProxy = process.env.TRUST_PROXY === '1' } 
   const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 8192 });
   wss.on('error', () => {}); // les erreurs d'écoute sont traitées par le serveur HTTP
   wss.on('connection', (ws, req) => {
-    ws.ip = (trustProxy && req.headers['x-real-ip']) || req.socket.remoteAddress; ws.alive = true; ws.seat = null;
+    ws.ip = (trustProxy && (req.headers['x-real-ip'] || req.headers['cf-connecting-ip'])) || req.socket.remoteAddress; ws.alive = true; ws.seat = null;
     ws.push = m => { if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(m)); };
     let budget = 40, last = Date.now();
     ws.on('pong', () => (ws.alive = true)); ws.on('error', () => {});

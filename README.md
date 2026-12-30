@@ -37,6 +37,10 @@ Double-clic sur `Lancer.bat`, ou `npm install` puis `npm start`. Tout tourne alo
 
 Variables utiles : `PORT`, `HOST` (127.0.0.1 par défaut ; 0.0.0.0 pour jouer depuis d’autres appareils), `CASIN_DB`, et celles de `.env.example`.
 
+## Mettre en ligne
+
+Gratuitement, avec Render et Turso : voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+
 ## Connexion Google
 
 1. Sur https://console.cloud.google.com/apis/credentials, créer un « ID client OAuth » de type « Application Web ».

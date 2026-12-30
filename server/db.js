@@ -3,7 +3,9 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const file = process.env.CASIN_DB || join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'casin.db');
+// Avec Turso, la base locale n'est qu'une copie de travail : en mémoire, rechargée à chaque démarrage (voir turso.js).
+const TURSO = process.env.TURSO_DATABASE_URL || '';
+const file = TURSO ? ':memory:' : process.env.CASIN_DB || join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'casin.db');
 if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
 export const db = new Database(file);
 db.pragma('journal_mode = WAL');
@@ -46,3 +48,4 @@ CREATE TABLE IF NOT EXISTS badges(
 // Colonne ajoutée après la première version : les bases existantes sont mises à jour au démarrage.
 if (!db.pragma('table_info(users)').some(c => c.name === 'google_sub')) db.exec('ALTER TABLE users ADD COLUMN google_sub TEXT');
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ix_google ON users(google_sub)');
+if (TURSO) await (await import('./turso.js')).startTurso(db, TURSO, process.env.TURSO_AUTH_TOKEN || '');
