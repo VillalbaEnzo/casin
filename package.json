@@ -1,0 +1,21 @@
+{
+  "name": "casin",
+  "version": "2.0.0",
+  "description": "Apprendre et jouer aux jeux de casino, seul ou à plusieurs, sans argent réel.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/",
+    "export": "node server/export.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.22.3",
+    "ws": "^8.23.4"
+  }
+}
